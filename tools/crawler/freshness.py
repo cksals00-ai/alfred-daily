@@ -167,14 +167,12 @@ def run():
     check("키워드 레이더 (TREND_PLAN)", OWNER["gs"] + " · 일요일만", 7, 9,
           lambda: d(kv(s, "TREND_PLAN", "updated")))
 
-    check("노트 주간 브리핑 (WEEKLY_BRIEF)", OWNER["weekly"], 7, 9,
-          lambda: period_end(kv(s, "WEEKLY_BRIEF", "period")))
+    # 2026-12-12 대표 지시로 롱블랙 노트 축이 루틴에서 폐지됐다. 그래서
+    # NOTES 와 WEEKLY_BRIEF(노트 주간 브리핑) 두 줄을 감시에서 뺐다 —
+    # 안 보기로 한 것을 매일 「며칠 경과」로 찍으면 경보만 무뎌진다.
+    # NEWS_WEEKLY 는 아침뉴스 기반이라 그대로 감시한다.
     check("뉴스 주간 브리핑 (NEWS_WEEKLY)", OWNER["weekly"], 7, 9,
           lambda: period_end(kv(s, "NEWS_WEEKLY", "period")))
-
-    check("롱블랙 노트 (NOTES)", OWNER["manual"], 0, 0,
-          lambda: d(dates_in(s, "NOTES")[-1]), manual=True,
-          note="alfred 가 링크를 보낼 때만 늘어난다 — 공백이 곧 고장은 아니다")
 
     def agenda_until():
         return d(kv(s, "TODAY_AGENDA", "until"))
